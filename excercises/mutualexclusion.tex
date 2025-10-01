@@ -1,0 +1,167 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Arsclassica Article
+% LaTeX Template
+% Version 1.1 (1/8/17)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Lorenzo Pantieri (http://www.lorenzopantieri.net) with extensive modifications by:
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+  10pt,     % Main document font size
+  a4paper,  % Paper type, use 'letterpaper' for US Letter paper
+  oneside,  % One page layout (no page indentation)
+  %twoside, % Two page layout (page indentation for binding and different headers)
+  headinclude,footinclude, % Extra spacing for the header and footer
+  BCOR5mm,  % Binding correction
+]{scrartcl}
+
+\input{structure.tex} % Include the structure.tex file which specified the document structure and layout
+
+%----------------------------------------------------------------------------------------
+%	HYPHENATION
+%----------------------------------------------------------------------------------------
+
+\hyphenation{Fortran hy-phen-ation how-to-install-docker-compose-on-ubuntu}
+
+%----------------------------------------------------------------------------------------
+%	TITLE AND AUTHOR(S)
+%----------------------------------------------------------------------------------------
+
+\title{\normalfont\spacedallcaps{Exercise 14C: Time Distribution}}
+
+%\subtitle{} % Uncomment to display a subtitle
+
+\author{
+	\spacedlowsmallcaps{Fabian Zwinge}, \spacedlowsmallcaps{Michael von Rüden} \\
+}
+
+\date{} % An optional date to appear under the author(s)
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	HEADERS AND FOOTERS
+%----------------------------------------------------------------------------------------
+
+\renewcommand{\sectionmark}[1]{\markright{\spacedlowsmallcaps{#1}}} % The header for all pages (oneside) or for even pages (twoside)
+%\renewcommand{\subsectionmark}[1]{\markright{\thesubsection~#1}} % Uncomment when using the twoside option - this modifies the header on odd pages
+\lehead{\mbox{\llap{\small\thepage\kern1em\color{halfgray} \vline}\color{halfgray}\hspace{0.5em}\rightmark\hfil}} % The header style
+
+\pagestyle{scrheadings} % Enable the headers specified in this block
+
+\clearscrplain
+\ifoot{
+	\color{halfgray}\spacedlowsmallcaps{Prof. Dr.-Ing. Michael von Rüden | Hochschule Darmstadt}
+}
+
+%----------------------------------------------------------------------------------------
+%	TABLE OF CONTENTS & LISTS OF FIGURES AND TABLES
+%----------------------------------------------------------------------------------------
+
+\maketitle % Print the title/author/date block
+
+\setcounter{tocdepth}{2} % Set the depth of the table of contents to show sections and subsections only
+
+\tableofcontents % Print the table of contents
+
+%\listoffigures % Print the list of figures
+
+%\listoftables % Print the list of tables
+
+%----------------------------------------------------------------------------------------
+%	AUTHOR AFFILIATIONS
+%----------------------------------------------------------------------------------------
+
+%\let\thefootnote\relax\footnotetext{\textsuperscript{*} \textit{Co-founder of Gruntwork.io, Phoenix, Arizona, USA }}
+
+%\let\thefootnote\relax\footnotetext{\textsuperscript{+} \textit{Department of Computer Science, University of Applied Sciences Darmstadt, Germany}}
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+
+%%
+%%
+%%
+
+
+
+%----------------------------------------------------------------------------------------
+
+\newpage % Start the article content on the second page, remove this if you have a longer abstract that goes onto the second page
+
+%----------------------------------------------------------------------------------------
+%	MAIN PART
+%----------------------------------------------------------------------------------------
+\section{Aufgabe 1}
+Die folgende Abbildung zeigt den Verlauf des Algorithmus von Lamport zur wechselseitigen Ausschlussregelung.
+
+\begin{enumerate}
+  \item Tragen Sie die Werte ein, die mit jeder Nachricht gesendet werden.
+  \item Ergänzen Sie die fehlenden Nachrichten bis einschließlich zur ersten Ressourcenfreigabe.
+  \item Wer darf zuerst zugreifen? Tragen Sie den Zugriff in die Abbildung ein.
+  \item Geben Sie den Zustand der Warteschlangen von P1 und P3 zum betrachteten Zeitpunkt an.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{gfx/mutualexclusion_lamport1.drawio.png}
+    \caption{Lamport - Beispiel 1}
+\end{figure}
+
+\section{Aufgabe 2}
+
+Unten ist eine Sequenz von Ereignissen im Rahmen des Lamport-Algorithmus zur gegenseitigen Ausschlussregelung gegeben.
+
+\begin{enumerate}
+  \item Tragen Sie die korrekten Lamport-Zeiten an die Ereignisse ein.
+  \item Bestimmen Sie den Zustand der Warteschlangen aller Prozesse.
+  \item Wer darf am Ende auf die Ressource zugreifen?
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{gfx/mutualexclusion_lamport2.drawio.png}
+    \caption{Lamport - Beispiel 2}
+\end{figure}
+
+\section{Aufgabe 3}
+Die folgende Abbildung zeigt den Verlauf des Algorithmus von Rickart \& Agrawala.
+
+\begin{enumerate}
+  \item Tragen Sie die Werte ein, die mit jeder Nachricht gesendet werden.
+  \item Ergänzen Sie die fehlende Nachricht, die notwendig sind, damit P1 und P3 zugreifen dürfen.
+  \item Wer darf zuerst zugreifen? Tragen Sie die Zugriffe in die Abbildung ein.
+  \item Geben Sie den Zustand der Warteschlangen von P1 und P3 zum betrachteten Zeitpunkt an.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{gfx/mutualexclusion_ricartagrawala.drawio.png}
+    \caption{Ricart Agrawala}
+\end{figure}
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+
+\renewcommand{\refname}{\spacedlowsmallcaps{References}} % For modifying the bibliography heading
+
+\bibliographystyle{unsrt}
+
+%\bibliography{references.bib} % The file containing the bibliography
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
